@@ -1,0 +1,5 @@
+# M5Stack ATOM Lite + Atomic RS485 Base (not Tail485).
+board: m5stack-atom
+tx_pin: GPIO19
+rx_pin: GPIO22
+baud_rate: "9600"

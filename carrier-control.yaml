@@ -1,0 +1,34 @@
+substitutions: !include carrier-board.yaml
+packages:
+  base: !include common.yaml
+  control: !include profiles/control.yaml
+
+uart:
+  flow_control_pin: ${de_pin}
+
+# The carrier ANDs RTS and TX_ARM before the transceiver's driver-enable input.
+output:
+  - platform: gpio
+    id: tx_arm
+    pin: ${tx_arm_pin}
+
+esphome:
+  on_boot:
+    - priority: -101
+      then:
+        - if:
+            condition:
+              lambda: return !id(hvac_bus).is_failed() && !id(office_bus).is_failed();
+            then:
+              - output.turn_on: tx_arm
+  on_shutdown:
+    - priority: -101
+      then:
+        - output.turn_off: tx_arm
+
+ota:
+  - id: !extend office_ota
+    on_begin:
+      then:
+        - output.turn_off: tx_arm
+        - lambda: id(office_bus).inhibit_transmission();

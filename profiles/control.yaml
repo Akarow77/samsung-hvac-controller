@@ -1,0 +1,24 @@
+samsung_ac:
+  id: office_bus
+  uart_id: hvac_bus
+  non_nasa_keepalive: false
+  devices:
+    - address: !secret indoor_a
+      power:
+        name: "실내기 A 전원"
+        restore_mode: DISABLED
+      target_temperature:
+        name: "실내기 A 설정온도"
+      room_temperature:
+        name: "실내기 A 실내온도"
+    - address: !secret indoor_b
+      power:
+        name: "실내기 B 전원"
+        restore_mode: DISABLED
+      target_temperature:
+        name: "실내기 B 설정온도"
+      room_temperature:
+        name: "실내기 B 실내온도"
+
+uart:
+  tx_pin: ${tx_pin}

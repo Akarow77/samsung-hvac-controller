@@ -1,0 +1,6 @@
+.esphome/
+secrets.yaml
+__pycache__/
+*.bin
+.venv/
+/rust/samsung-wire/target/

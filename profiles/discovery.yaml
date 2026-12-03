@@ -1,0 +1,7 @@
+samsung_ac:
+  id: office_bus
+  uart_id: hvac_bus
+  update_interval: 5s
+  debug_log_messages: true
+  debug_log_messages_on_change: true
+  devices: []

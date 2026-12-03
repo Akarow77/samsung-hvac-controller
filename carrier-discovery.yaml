@@ -1,0 +1,5 @@
+# RX only. Pulldowns hold both UART direction and TX_ARM low.
+substitutions: !include carrier-board.yaml
+packages:
+  base: !include common.yaml
+  discovery: !include profiles/discovery.yaml

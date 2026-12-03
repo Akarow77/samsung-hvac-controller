@@ -1,0 +1,7 @@
+# ESP32-WROOM-32E (4 MB), half-duplex transceiver with active-high DE.
+board: esp32dev
+tx_pin: GPIO19
+rx_pin: GPIO22
+de_pin: GPIO23
+tx_arm_pin: GPIO21
+baud_rate: "9600"

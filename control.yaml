@@ -1,0 +1,4 @@
+substitutions: !include board.yaml
+packages:
+  base: !include common.yaml
+  control: !include profiles/control.yaml

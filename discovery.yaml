@@ -1,0 +1,4 @@
+substitutions: !include board.yaml
+packages:
+  base: !include common.yaml
+  discovery: !include profiles/discovery.yaml
