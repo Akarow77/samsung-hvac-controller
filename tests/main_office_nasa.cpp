@@ -44,4 +44,21 @@ int main() {
     const auto &temp = messages.at("20.00.02");
     assert(power.messageNumber == MessageNumber::ENUM_in_operation_power && power.value == 0);
     assert(temp.messageNumber == MessageNumber::VAR_in_temp_target_f && temp.value == 230);
+
+    bus.all_publish_data.clear();
+    ProtocolRequest change;
+    change.mode = Mode::Heat;
+    protocol->publish_request(&bus, "20.00.02", change);
+    protocol->protocol_update(&bus);
+    assert(bus.all_publish_data.size() == 1);
+    auto data = hex_to_bytes(bus.all_publish_data.front());
+    Packet frame;
+    assert(frame.decode(data).type == DecodeResultType::Processed);
+    assert(frame.da.to_string() == "20.00.02");
+    std::map<MessageNumber, int> requested;
+    for (const auto &message : frame.messages)
+        assert(requested.emplace(message.messageNumber, message.value).second);
+    assert(requested.size() == 2);
+    assert(requested.at(MessageNumber::ENUM_in_operation_mode) == static_cast<int>(Mode::Heat));
+    assert(requested.at(MessageNumber::ENUM_in_operation_power) == 1);
 }

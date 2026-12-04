@@ -9,6 +9,8 @@ samsung_ac:
         restore_mode: DISABLED
       target_temperature:
         name: "실내기 A 설정온도"
+      mode:
+        name: "실내기 A 운전 모드"
       room_temperature:
         name: "실내기 A 실내온도"
     - address: !secret indoor_b
@@ -17,6 +19,8 @@ samsung_ac:
         restore_mode: DISABLED
       target_temperature:
         name: "실내기 B 설정온도"
+      mode:
+        name: "실내기 B 운전 모드"
       room_temperature:
         name: "실내기 B 실내온도"
 
