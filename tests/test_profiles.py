@@ -60,6 +60,7 @@ class OfficeProfiles(unittest.TestCase):
         result = self.render("carrier-control", "20.00.00", "20.00.01")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("board: esp32dev", self.section(result.stdout, "esp32"))
+        self.assert_mode_selects(result.stdout, "20.00.00", "20.00.01")
         uart = self.section(result.stdout, "uart")
         for pin, number in (("tx_pin", 19), ("rx_pin", 22), ("flow_control_pin", 23)):
             self.assertRegex(uart, rf"{pin}:\s+number: {number}\b")
@@ -75,6 +76,16 @@ class OfficeProfiles(unittest.TestCase):
         self.assertIn("id(office_bus).inhibit_transmission()", ota)
         self.assertNotIn("output.turn_on", ota)
 
+    def assert_mode_selects(self, rendered, first, second):
+        devices = self.section(rendered, "samsung_ac")
+        mode_names = {}
+        for device in re.split(r"(?m)^    - address: ", devices)[1:]:
+            address, settings = device.split("\n", 1)
+            match = re.search(r"(?m)^      mode:\n        name: (.+)$", settings)
+            self.assertIsNotNone(match, address)
+            mode_names[address.strip("'\"")] = match.group(1)
+        self.assertEqual(mode_names, {first: "실내기 A 운전 모드", second: "실내기 B 운전 모드"})
+
     def test_control_addresses(self):
         for a, b, valid in [
             ("20.00.00", "20.00.0A", True), ("00", "01", True),
@@ -86,6 +97,7 @@ class OfficeProfiles(unittest.TestCase):
                 result = self.render("control", a, b)
                 self.assertEqual(result.returncode == 0, valid)
                 if valid:
+                    self.assert_mode_selects(result.stdout, a.lower(), b.lower())
                     uart = self.section(result.stdout, "uart")
                     self.assertIn("tx_pin:", uart)
                     self.assertNotIn("flow_control_pin:", uart)
