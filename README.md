@@ -15,6 +15,8 @@
 2. Python 3.12 가상환경에서 아래 명령을 실행합니다. `secrets.yaml`에 설치 장소의 2.4 GHz Wi-Fi와 서로 다른 웹 관리자·복구 AP 암호를 지정합니다. API 키는 `openssl rand -base64 32`로 생성합니다. 같은 키로 암호화 OTA도 인증하므로 별도로 보관하세요. 두 주소는 탐색이 끝날 때까지 예시 파일의 미지정 값으로 둡니다.
 3. 책상에서 USB로 탐색 프로필을 한 번 설치합니다. USB 데이터선을 빼고 별도 전원을 공급한 뒤 설치할 네트워크에서 웹 접속, 로그, **동일 프로필의 실제 OTA 재설치**까지 확인하세요. 주소를 모르는 상태에서도 이 시험은 가능합니다.
 
+펌웨어를 빌드할 컴퓨터는 Linux 또는 Apple Silicon Mac을 사용하세요. 고정한 Xtensa Rust 버전은 Intel Mac용 바이너리를 제공하지 않습니다. [Espressif Xtensa Rust 배포 파일](https://github.com/esp-rs/rust-build/releases/tag/v1.97.0.0)
+
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
