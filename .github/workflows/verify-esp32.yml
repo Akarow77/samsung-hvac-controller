@@ -1,0 +1,27 @@
+name: Verify ESP32 firmware
+on:
+  push:
+    branches: [verify/esp32-build]
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build tools
+        run: |
+          pip install -r requirements.txt
+          curl --fail --silent --show-error --location https://github.com/esp-rs/espup/releases/download/v0.19.0/espup-x86_64-unknown-linux-gnu -o "$RUNNER_TEMP/espup"
+          chmod +x "$RUNNER_TEMP/espup"
+          "$RUNNER_TEMP/espup" install --targets esp32 --toolchain-version 1.97.0.0 --export-file "$RUNNER_TEMP/export-esp.sh"
+      - name: Render test settings and compile
+        run: |
+          cp secrets.example.yaml secrets.yaml
+          sed -i -e 's/UNMAPPED_A/20.00.00/' -e 's/UNMAPPED_B/20.00.01/' -e "s|GENERATE_A_BASE64_32_BYTE_KEY|$(openssl rand -base64 32)|" secrets.yaml
+          . "$RUNNER_TEMP/export-esp.sh"
+          esphome compile control.yaml
