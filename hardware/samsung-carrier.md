@@ -1,8 +1,8 @@
 # 실내기에서 전원을 받는 삼성 전용 기판
 
-사무실의 두 4Way 실내기가 같은 F1/F2 통신선을 쓴다면, 한 지점에 기판 한 장을 연결해 두 주소를 제어할 수 있다. 한 실내기에서 전원 두 가닥과 통신 두 가닥을 가져온다. 건물이 정하는 냉난방 모드와 기존 무선리모컨은 그대로 사용한다. 이 문서는 **현장 모델 확인 전의 시제품 설계안**이다.
+대상 실내기가 같은 F1/F2 통신선을 사용하면, 한 지점에 기판을 분기해 실내기별 주소로 제어할 수 있다. 한 실내기에서 전원 두 가닥과 통신 두 가닥을 가져온다. 건물이 정하는 냉난방 모드와 기존 무선리모컨은 그대로 사용한다. 이 문서는 **현장 모델 확인 전의 시제품 설계안**이다.
 
-국내 정품 AIM-H04N의 사양은 DC 12V, 소비전력 3.6W, F1/F2 RS-485다. 삼성의 복수 실내기 배선도는 통신선을 공유하고 한 실내기에서 급전하는 예를 보여준다. 정품의 3.6W는 액세서리의 소비전력이다. 사무실 모델의 전원단자 유무, 다른 액세서리를 제외한 여유 전류, 대기 중 급전 지속 여부는 해당 모델의 배선도와 설치 조건으로 확인한다. [국내 SAC 가이드 102–103쪽](https://samsung.aiibook.net/b2b/catImage/263/240823_SAC%20%EC%A0%9C%EC%96%B4%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%84%A4%EC%B9%98%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81.pdf#page=52) · [삼성 Wi-Fi Kit 설치도 7–8쪽](https://s3.amazonaws.com/samsung-files/Tech_Files/Controls/Central%20Control/Installation%20Manuals/MIM-H04UN/MIM-H04UN_Inst%20User%20Manual_DB68-08425A-02_ENGLISH_200922.pdf#page=8)
+국내 정품 AIM-H04N의 사양은 DC 12V, 소비전력 3.6W, F1/F2 RS-485다. 삼성의 복수 실내기 배선도는 통신선을 공유하고 한 실내기에서 급전하는 예를 보여준다. 정품의 3.6W는 액세서리의 소비전력이다. 설치 모델의 전원단자 유무, 다른 액세서리를 제외한 여유 전류, 대기 중 급전 지속 여부는 해당 모델의 배선도와 설치 조건으로 확인한다. [국내 SAC 가이드 102–103쪽](https://samsung.aiibook.net/b2b/catImage/263/240823_SAC%20%EC%A0%9C%EC%96%B4%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%84%A4%EC%B9%98%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81.pdf#page=52) · [삼성 Wi-Fi Kit 설치도 7–8쪽](https://s3.amazonaws.com/samsung-files/Tech_Files/Controls/Central%20Control/Installation%20Manuals/MIM-H04UN/MIM-H04UN_Inst%20User%20Manual_DB68-08425A-02_ENGLISH_200922.pdf#page=8)
 
 ```mermaid
 flowchart LR
@@ -47,4 +47,4 @@ ISOW1412의 버스 측에도 자체 전원 디커플링이 필요하다. 부품 
 
 ## 보유 중인 LG Tiny
 
-기존 LG Tiny로 시제품을 만들 때는 기존 ESP32와 전원부를 살리고 LG용 LIN 신호선을 비워 둔 채 별도 GPIO에 삼성용 RS-485 회로를 연결한다. 이 경우 새로 확인할 범위는 삼성 쪽 급전, 추가 회로의 부하와 방향 제어, 실제 두 실내기의 응답이다. 전용 펌웨어를 쓰려면 추가 회로도 위의 GPIO21·23 송신 허가 배선과 일치해야 한다. [LG Tiny 원 설계](https://github.com/JanM321/esphome-lg-controller/tree/main/hardware-tiny)
+기존 LG Tiny로 시제품을 만들 때는 기존 ESP32와 전원부를 살리고 LG용 LIN 신호선을 비워 둔 채 별도 GPIO에 삼성용 RS-485 회로를 연결한다. 이 경우 새로 확인할 범위는 삼성 쪽 급전, 추가 회로의 부하와 방향 제어, 설치한 실내기의 응답이다. 전용 펌웨어를 쓰려면 추가 회로도 위의 GPIO21·23 송신 허가 배선과 일치해야 한다. [LG Tiny 원 설계](https://github.com/JanM321/esphome-lg-controller/tree/main/hardware-tiny)

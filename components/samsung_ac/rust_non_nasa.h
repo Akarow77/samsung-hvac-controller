@@ -26,7 +26,16 @@ struct NonNasaWireFrame {
 
 static_assert(sizeof(NonNasaWireRx) == 12 && sizeof(NonNasaWireControl) == 7 && sizeof(NonNasaWireFrame) == 14);
 
+struct NonNasaControlTx {
+    uint32_t due_ms;
+    uint32_t pending;
+};
+
+static_assert(sizeof(NonNasaControlTx) == 8);
+
 extern "C" {
+void samsung_non_nasa_schedule_control_tx(NonNasaControlTx *state, uint32_t now, uint16_t delay_ms);
+bool samsung_non_nasa_take_control_tx(NonNasaControlTx *state, uint32_t now);
 NonNasaFrameResult samsung_non_nasa_decode(const uint8_t *data, size_t length, NonNasaWireRx *out);
 void samsung_non_nasa_encode_control(const NonNasaWireControl *request, NonNasaWireFrame *out);
 void samsung_non_nasa_encode_registration(NonNasaWireFrame *out);

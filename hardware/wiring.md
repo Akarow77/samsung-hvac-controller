@@ -1,6 +1,10 @@
 # 실내기와 ESP32 사이의 케이블
 
-**접근하기 쉬운 실내기 A 한 대에서 전원 두 가닥과 통신 두 가닥을 가져온다.** 전원은 A에서만 받고, F1/F2는 기존 통신선에 병렬로 분기한다. A와 B가 같은 통신선에 있으면 B까지 새 케이블을 포설할 필요가 없다. 서로 독립된 통신선이면 이 하네스로 둘을 연결하지 않는다. [삼성 복수 실내기 배선도 8쪽 상단](https://s3.amazonaws.com/samsung-files/Tech_Files/Controls/Central%20Control/Installation%20Manuals/MIM-H04UN/MIM-H04UN_Inst%20User%20Manual_DB68-08425A-02_ENGLISH_200922.pdf#page=8)
+## 통신선과 접속 위치
+
+**F1/F2 (COM1)**를 공유하는 실내기는 설치도가 허용하는 순서대로 잇고, 게이트웨이는 접근하기 쉬운 한 지점에서 기존 통신선에 병렬 분기한다. 전용 기판을 실내기에서 급전하는 경우 전원은 한 실내기에서만 받는다. [삼성 복수 실내기 배선도](https://s3.amazonaws.com/samsung-files/Tech_Files/Controls/Central%20Control/Installation%20Manuals/MIM-H04UN/MIM-H04UN_Inst%20User%20Manual_DB68-08425A-02_ENGLISH_200922.pdf#page=8)
+
+**F3/F4 (COM2)**는 유선 리모컨 그룹을 구성하는 별도 통신선이다. 삼성 MWR-WG00JN 설치도는 실내기 사이의 F3/F4를 이어 리모컨 한 대로 조작하는 예를 보여준다. 각각 다른 실외기에 연결된 실내기를 묶는 예에서도 각 실외기의 F1/F2는 별도로 유지된다. 게이트웨이는 F1/F2에만 연결한다. F1/F2와 F3/F4를 서로 연결하거나, 독립된 F1/F2 버스를 하네스로 합치지 않는다. [삼성 유선 리모컨 설치도](https://s3.amazonaws.com/samsung-files/Tech_Files/Controls/Local%20Control/Installation%20Manuals/MWR-WG00JN/MWR-WG00JN_Install_DB68-08382A-02_200928_English.pdf#page=10)
 
 ## 전용 기판 쪽 부품과 핀 배열
 
@@ -23,13 +27,13 @@
 - **나사 단자대가 있는 모델**은 설치 설명서에 맞는 압착 단자와 토크로 체결한다. 예를 들어 원형 링을 지정한 모델은 나사 지름, 단자대 칸의 폭, 전선 굵기에 맞는 링을 압착해 고정한다. F1/F2에 기존 선이 있으면 모델이 허용한 복수 체결 방식이나 지정 분기점을 쓴다. 실내기 나사 한 곳에 임의로 두 선을 겹치지 않는다. 4Way AM048RN4DCH/AA에는 F1/F2, V1/V2, F3/F4가 표시된 예가 있다. [삼성 4Way 서비스 매뉴얼 153쪽](https://s3.amazonaws.com/samsung-files/Tech_Files/DVM/DVM%20S/Service%20Manuals/DVM%20S%20WF%204Way%20SERVICE%20MANUAL_AM%20RN4DCH_AA_AC-00211E_2_190702.pdf#page=153)
 - **V1/V2가 없고 내부 소켓에서 급전하는 모델** 중에는 SUB PBA용 외장제어선 2번에서 12V를 공급하는 기종이 있다. 모델별 부품도에서 전원 커넥터 번호와 순정 하네스 품번을 확인한 뒤 해당 하네스를 쓴다. 통신 두 가닥은 모델에서 확인한 F1/F2로 간다. 현장 모델명이 없어 삼성 쪽 하네스 품번은 미정이다. [삼성의 SUB PBA 배선 예시 11쪽](https://s3.amazonaws.com/samsung-files/Tech_Files/Controls/Central%20Control/Installation%20Manuals/MIM-H04UN/MIM-H04UN_Inst%20User%20Manual_DB68-08425A-02_ENGLISH_200922.pdf#page=11)
 
-삼성 `AM***RN4*CH***` 계열 설치서의 **통신 단자** 예시는 M3.5 나사, 0.8~1.2 N·m, 통신선 0.75~1.5 mm²다. 사무실 모델이 확인되면 해당 설치서의 같은 항목과 대조해 실내기 끝단을 정한다. [삼성 설치서 15–17쪽](https://topservice.ps/wp-content/uploads/2022/01/WF4Way-InstallManual.pdf#page=15)
+삼성 `AM***RN4*CH***` 계열 설치서의 **통신 단자** 예시는 M3.5 나사, 0.8~1.2 N·m, 통신선 0.75~1.5 mm²다. 설치 모델이 확인되면 해당 설치서의 같은 항목과 대조해 실내기 끝단을 정한다. [삼성 설치서 15–17쪽](https://topservice.ps/wp-content/uploads/2022/01/WF4Way-InstallManual.pdf#page=15)
 
 ## 하네스 제작과 설치
 
-1. **전체 모델명, 전장함 덮개 안쪽 배선도, 단자 글씨와 기존 전선이 함께 보이는 사진**을 확보한다. 단자에 맞는 전선 규격, 대기 중 급전, 액세서리에 남는 전류를 확인한다. 삼성 정품 키트 설명서는 4심 PVC 케이블의 예로 AWG22를 제시한다. 사무실용 케이블은 해당 실내기의 허용 선경, 배선 길이와 전압 강하, 건물의 배선 요건을 함께 적용해 고른다. [삼성 키트 케이블 사양](https://s3.amazonaws.com/samsung-files/Tech_Files/Controls/Central%20Control/Installation%20Manuals/MIM-H04UN/MIM-H04UN_Inst%20User%20Manual_DB68-08425A-02_ENGLISH_200922.pdf#page=11)
+1. **전체 모델명, 전장함 덮개 안쪽 배선도, 단자 글씨와 기존 전선이 함께 보이는 사진**을 확보한다. 단자에 맞는 전선 규격, 대기 중 급전, 액세서리에 남는 전류를 확인한다. 삼성 정품 키트 설명서는 4심 PVC 케이블의 예로 AWG22를 제시한다. 설치용 케이블은 해당 실내기의 허용 선경, 배선 길이와 전압 강하, 건물의 배선 요건을 함께 적용해 고른다. [삼성 키트 케이블 사양](https://s3.amazonaws.com/samsung-files/Tech_Files/Controls/Central%20Control/Installation%20Manuals/MIM-H04UN/MIM-H04UN_Inst%20User%20Manual_DB68-08425A-02_ENGLISH_200922.pdf#page=11)
 2. 양끝을 V1·V2·F1·F2로 표시한다. **Phoenix 1757035 쪽**은 피복을 **7 mm** 벗겨 한 극에 한 가닥씩 넣고 나사를 **0.5 N·m**로 조인다. 실내기 쪽에서 사용할 토크는 해당 실내기 설명서를 따른다. 삼성 키트 설명서의 U형 단자와 PCB 나사 규격은 정품 키트 측 규격이다. 하네스를 양쪽 장비에서 분리한 상태로 네 가닥의 일대일 도통과 선 사이 단락 유무를 확인한다. [Phoenix 체결 사양](https://www.phoenixcontact.com/ko-kr/products/mstb-25-4-st-508-1757035)
-3. 설비 담당자가 전원을 차단하고 무전압을 확인한 뒤 실내기 쪽을 체결한다. 기판 쪽은 케이블 외피를 고정하고 플러그를 꽂는다. [전원 예산과 벤치 시험](samsung-carrier.md#전원-예산과-설치-순서)을 통과한 수신 전용 기판으로 시작한다. A와 B의 무선리모컨을 한 대씩 조작해 같은 선에서 별개 두 주소가 응답하는지 확인한 뒤 바닥에서 OTA로 제어를 켠다.
+3. 설비 담당자가 전원을 차단하고 무전압을 확인한 뒤 실내기 쪽을 체결한다. 기판 쪽은 케이블 외피를 고정하고 플러그를 꽂는다. [전원 예산과 벤치 시험](samsung-carrier.md#전원-예산과-설치-순서)을 통과한 수신 전용 기판으로 시작한다. 같은 선에서 제어 대상의 주소와 상태 보고를 확인한 뒤 OTA로 제어 프로필을 설치한다. 그룹 리모컨으로 상태가 동시에 바뀌면 개별 조작이나 설치 기록으로 주소를 확인한다.
 
 ## 여분 LG Tiny를 이용할 때
 

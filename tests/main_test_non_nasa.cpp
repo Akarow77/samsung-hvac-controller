@@ -20,8 +20,22 @@ int main() {
     protocol->publish_request(&target, "00", a);
     protocol->publish_request(&target, "01", b);
     protocol->protocol_update(&target);
+    const auto queued_frames = target.all_publish_data.size();
+    non_nasa_tx_delay_ms = 40;
     test_process_data("32c8d0c60100040100000000da34", target);
     protocol->protocol_update(&target);
+    assert(target.all_publish_data.size() == queued_frames);
+
+    esphome::test_millis_value += 39;
+    test_process_data("32c8d0c60100040100000000da34", target);
+    protocol->protocol_update(&target);
+    assert(target.all_publish_data.size() == queued_frames);
+
+    // The duplicate grant must not postpone the pending transmission.
+    esphome::test_millis_value += 1;
+    protocol->protocol_update(&target);
+    assert(target.all_publish_data.size() == queued_frames + 2);
+    non_nasa_tx_delay_ms = 0;
 
     std::map<int, std::vector<uint8_t>> frames;
     for (const auto &hex : target.all_publish_data) {

@@ -26,8 +26,7 @@ namespace esphome
         constexpr uint32_t KEEPALIVE_MIN_INTERVAL_MS = 5000;
 
         // Non-NASA control TX scheduling (turnaround delay)
-        static bool pending_control_tx_ = false;
-        static uint32_t pending_control_tx_due_ms_ = 0;
+        static NonNasaControlTx control_tx_{};
 
         void send_register_controller(MessageTarget *target);
 
@@ -1014,16 +1013,7 @@ namespace esphome
                         // send_requests(target);
 
                         // Schedule TX instead of immediate send (avoid sending inside RX decode path)
-                        const uint32_t now = millis();
-                        const uint32_t delay = non_nasa_tx_delay_ms; // configurable (default 0)
-                        const uint32_t due = now + delay;
-
-                        // If already pending, keep the earliest due time
-                        if (!pending_control_tx_ || (int32_t)(due - pending_control_tx_due_ms_) < 0)
-                        {
-                            pending_control_tx_ = true;
-                            pending_control_tx_due_ms_ = due;
-                        }
+                        samsung_non_nasa_schedule_control_tx(&control_tx_, millis(), non_nasa_tx_delay_ms);
                     }
                 }
             }
@@ -1219,19 +1209,10 @@ namespace esphome
                 pending_keepalive_ = false;
             }
 
-            // Non-NASA scheduled control TX
-            if (pending_control_tx_)
+            // Consume the window even if the indoor unit fell asleep before it opened.
+            if (samsung_non_nasa_take_control_tx(&control_tx_, millis()) && indoor_unit_awake)
             {
-                const uint32_t now = millis();
-                if ((int32_t)(now - pending_control_tx_due_ms_) >= 0)
-                {
-                    // Only send if indoor is awake; CmdC6 already implies outdoor is awake
-                    if (indoor_unit_awake)
-                    {
-                        send_requests(target);
-                    }
-                    pending_control_tx_ = false;
-                }
+                send_requests(target);
             }
 
             // If we're not currently registered, keep sending a registration request until it has

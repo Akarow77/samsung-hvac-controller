@@ -179,9 +179,73 @@ pub unsafe extern "C" fn samsung_non_nasa_encode_registration(out: *mut Frame) {
     }
 }
 
+#[repr(C)]
+#[derive(Default)]
+pub struct ControlTx {
+    due_ms: u32,
+    pending: u32,
+}
+
+// The driver calls this with an initialized, exclusive ControlTx pointer.
+#[unsafe(no_mangle)]
+pub extern "C" fn samsung_non_nasa_schedule_control_tx(
+    state: &mut ControlTx,
+    now: u32,
+    delay_ms: u16,
+) {
+    let due_ms = now.wrapping_add(u32::from(delay_ms));
+    if state.pending == 0 || !deadline_reached(due_ms, state.due_ms) {
+        state.due_ms = due_ms;
+        state.pending = 1;
+    }
+}
+
+// The driver calls this with an initialized, exclusive ControlTx pointer.
+#[unsafe(no_mangle)]
+pub extern "C" fn samsung_non_nasa_take_control_tx(state: &mut ControlTx, now: u32) -> bool {
+    if state.pending == 0 || !deadline_reached(now, state.due_ms) {
+        return false;
+    }
+    state.pending = 0;
+    true
+}
+
+// These intervals are shorter than half the 32-bit uptime counter's range.
+fn deadline_reached(now: u32, due_ms: u32) -> bool {
+    (now.wrapping_sub(due_ms) as i32) >= 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn control_tx_keeps_the_earliest_window_and_consumes_it_once() {
+        let mut state = ControlTx::default();
+        assert!(!samsung_non_nasa_take_control_tx(&mut state, 10));
+        samsung_non_nasa_schedule_control_tx(&mut state, 10, 40);
+        samsung_non_nasa_schedule_control_tx(&mut state, 11, 40);
+        samsung_non_nasa_schedule_control_tx(&mut state, 12, 20);
+
+        assert!(!samsung_non_nasa_take_control_tx(&mut state, 31));
+        assert!(samsung_non_nasa_take_control_tx(&mut state, 32));
+        assert!(!samsung_non_nasa_take_control_tx(&mut state, 51));
+
+        samsung_non_nasa_schedule_control_tx(&mut state, 52, 0);
+        assert!(samsung_non_nasa_take_control_tx(&mut state, 52));
+    }
+
+    #[test]
+    fn control_tx_handles_uptime_rollover() {
+        let mut state = ControlTx::default();
+        samsung_non_nasa_schedule_control_tx(&mut state, u32::MAX - 3, 6);
+        samsung_non_nasa_schedule_control_tx(&mut state, u32::MAX - 2, 6);
+
+        assert!(!samsung_non_nasa_take_control_tx(&mut state, u32::MAX));
+        assert!(!samsung_non_nasa_take_control_tx(&mut state, 1));
+        assert!(samsung_non_nasa_take_control_tx(&mut state, 2));
+        assert!(!samsung_non_nasa_take_control_tx(&mut state, 3));
+    }
 
     // The same two indoor units used by tests/main_test_non_nasa.cpp.
     const HEAT: [u8; 14] = [

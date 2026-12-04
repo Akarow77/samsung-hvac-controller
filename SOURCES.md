@@ -15,6 +15,6 @@
 
 ## Rust와 안정성
 
-두 보드의 ESP32-WROOM 계열은 Xtensa다. [samsung-wire](rust/samsung-wire)는 ESP32에서 표준 라이브러리나 힙 할당 없이 동작한다. NASA의 길이·CRC·메시지 값, Non-NASA의 고정 프레임과 XOR 검사, 상태 보고(0x20), 제어(0xB0)·등록(0xD1) 바이트를 처리한다. 정상 송수신 경로가 C ABI로 이 코드를 직접 호출한다. 주소 매핑·응답 대기·전송 허가·재시도, 웹, OTA, 안전 모드는 검증된 기존 드라이버와 ESPHome에 둔다.
+두 보드의 ESP32-WROOM 계열은 Xtensa다. [samsung-wire](rust/samsung-wire)는 ESP32에서 표준 라이브러리나 힙 할당 없이 동작한다. NASA의 길이·CRC·메시지 값, Non-NASA의 고정 프레임과 XOR 검사, 상태 보고(0x20), 제어(0xB0)·등록(0xD1) 바이트를 처리한다. 구통신에서는 실외기의 CmdC6을 받고 지연 시간을 반영해 송신 허가가 열리는 시점도 Rust에서 판단한다. 정상 송수신 경로가 C ABI로 이 코드를 직접 호출한다. 주소 매핑, 응답 대기, 등록·재시도와 UART는 C++에서 처리한다. ESPHome은 웹, OTA, 안전 모드를 제공하고 Python으로 빌드 설정을 검증하고 코드를 생성한다.
 
-빌드 시 ESPHome이 Cargo 소스와 잠금 파일을 IDF 프로젝트에 복사한다. CMake가 Rust 정적 라이브러리를 빌드하고 최종 펌웨어에 링크한다. 호스트에서는 고정된 패킷을 재생해 인코딩 바이트와 상태를 검사한다. 실제 설치 검증은 수신 전용으로 두 리모컨의 온도 변경을 대조하는 단계에서 시작한다. [Espressif Rust Book](https://docs.espressif.com/projects/rust/book/) · [ESPHome OTA](https://esphome.io/components/ota/esphome/)
+빌드 시 ESPHome이 Cargo 소스와 잠금 파일을 IDF 프로젝트에 복사한다. CMake가 Rust 정적 라이브러리를 빌드하고 최종 펌웨어에 링크한다. 호스트에서는 고정된 패킷을 재생해 인코딩 바이트와 상태를 검사한다. 실제 설치 검증은 수신 전용으로 실내기별 상태 보고와 실제 조작을 대조하는 단계에서 시작한다. [Espressif Rust Book](https://docs.espressif.com/projects/rust/book/) · [ESPHome OTA](https://esphome.io/components/ota/esphome/)
